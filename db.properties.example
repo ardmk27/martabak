@@ -1,0 +1,4 @@
+# Salin file ini menjadi db.properties jika kredensial MySQL berbeda dari default.
+db.url=jdbc:mysql://localhost:3306/martabak
+db.user=root
+db.password=

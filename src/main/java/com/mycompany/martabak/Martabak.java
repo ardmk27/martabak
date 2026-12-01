@@ -1,16 +1,33 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- */
-
 package com.mycompany.martabak;
 
+import com.mycompany.martabak.app.Navigator;
+import java.awt.EventQueue;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.UIManager;
+
 /**
- *
- * @author User
+ * Titik masuk aplikasi kasir Martabak.
  */
 public class Martabak {
 
+    private static final Logger LOGGER = Logger.getLogger(Martabak.class.getName());
+
     public static void main(String[] args) {
-        java.awt.EventQueue.invokeLater(() -> new pesanan().setVisible(true));
+        pasangLookAndFeel();
+        EventQueue.invokeLater(() -> new Navigator().mulai());
+    }
+
+    private static void pasangLookAndFeel() {
+        try {
+            for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            LOGGER.log(Level.WARNING, "Gagal memasang Nimbus LookAndFeel, memakai default.", ex);
+        }
     }
 }
